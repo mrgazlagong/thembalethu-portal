@@ -1,0 +1,9 @@
+{
+  "projectId": "73899583",
+  "functions": {
+    "create-admin-user": {
+      "hasChanged": false,
+      "hash": "1c0080050b630abfa5f5152a504687e7eb6f8432b0d9462ccae93a77855d2921"
+    }
+  }
+}

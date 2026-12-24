@@ -2,29 +2,29 @@
 
 ## Product intent & audience
 
-- Funeral-cover admin app (internal staff-facing) built on Supabase: track members, their dependants on cover, payments, and plans.
-- User expects real data only — explicit rule: never seed or display fake records; empty tables show 0.
-- User initially assumed tables named "policies" and "claims"; actual schema uses members/dependants/payments. User has been informed; dedicated claims/policies tables are a possible follow-up if requested.
+- Thembalethu funeral-cover admin app (internal staff-facing) on Supabase: staff, members, policies, claims, payments.
+- Real data only — never seed or display fake records; empty tables show 0.
+- User previously assumed "policies" and "claims" tables; these now exist as dedicated tables alongside members/dependants/payments.
 
 ## Brand personality & voice
 
-- Trustworthy, straightforward financial-services tone; emphasize transparency (e.g., "real counts, no fake data").
+- Trustworthy, straightforward financial-services tone; emphasize transparency (real counts, no fake data).
 
 ## Visual design & UX direction
 
 - Dashboard overview is the primary screen; stat-card layout for at-a-glance metrics.
-- Key cards: Total Members, Dependants On Cover, Payments Recorded, Collected This Month, Paid Up, Missed Payments — all read live from Supabase.
+- Key cards: Total Members, Dependants On Cover, Payments Recorded, Collected This Month, Paid Up, Missed Payments — live from Supabase.
+- User explicitly asked not to change the existing design; keep current colors/layout intact.
 
 ## Decisions, constraints & rationale
 
-- Supabase project connection verified working; initial state was empty because both migration files existed but had never been applied — assistant applied them in order.
-- Schema: staff profiles, plans, members, dependants, payments. Four funeral plans (Plan A–D) seeded automatically by migration design (this is app-structure seed data, not fake business records).
-- Dashboard wired to live Supabase counts; TypeScript build passes.
-- Current real counts: members 0, dependants 0, payments 0 — expected until real records exist.
-- Authentication: sign-in requires a staff user; admin access via one of two designated admin emails (clintdatrader@icloud.com / clintdatrader@gmail.com). User must create the user + password in Supabase Auth dashboard — do not handle or store passwords in-app or in memory.
+- Schema now: profiles (staff), plans, members, dependants (sub_members), payments, plus new **policies** (policy number, monthly premium, status) and **claims** (claimant/deceased details, amounts, approval status). All include the user's requested fields (id, name, email, phone, id_number, status, created_at) where applicable; email added to members, phone to staff.
+- Existing tables were not rebuilt — no data loss.
+- Admin staff user created via temporary edge function (service-role credentials, function deleted after one run). Account email: clintdatrader@icloud.com. Temporary password was used at creation — user was told to change it immediately; never store or restate passwords in memory or app.
+- Policies/claims tables exist and are secure but no UI screens read from them yet; offered to add Policies and Claims pages.
 
 ## Open questions & assumptions
 
-- Does the user want dedicated "claims" and/or "policies" tables added, or are members/dependants/payments sufficient? Awaiting confirmation.
-- Assumed designated admin emails are correct for sign-in.
-- Assumed Plan A–D auto-seed is desired behavior (it came from the migrations).
+- Should a Policies page and a Claims page be added to the app? Awaiting user go-ahead.
+- Has the user changed the temporary admin password yet?
+- Assumed Plan A–D auto-seed from migrations is desired (app-structure seed data, not fake business records).
