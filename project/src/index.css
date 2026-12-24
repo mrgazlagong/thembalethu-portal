@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  @apply bg-night text-gray-200 antialiased;
+}
+
+body {
+  @apply min-h-screen font-sans;
+}
+
+.gold-card {
+  @apply bg-night-700 border border-gold/40 rounded-xl;
+}
+
+.gold-title {
+  @apply text-gold-bright font-medium tracking-wide;
+}
+
+.input-dark {
+  @apply w-full rounded-lg bg-night-800 border border-gold/25 px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition-colors focus:border-gold focus:ring-1 focus:ring-gold/50;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-wider text-night-900 transition-all hover:bg-gold-bright hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+}
