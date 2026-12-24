@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, RefreshCw, Users, Wallet } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, RefreshCw, UserPlus, Users, Wallet } from 'lucide-react';
 import { supabase, Member, PaymentMethod, currentMonthKey, monthLabel, METHOD_LABELS } from '@/lib/supabase';
 import { loadFamilyTree, computeMissed, FamilyTree } from '@/lib/data';
 
@@ -68,12 +68,14 @@ export default function Overview({ isAdmin, goto, openMember }: Props) {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
         <StatCard icon={<Users className="w-5 h-5" />} label="Total Members" value={tree.members.length} />
+        <StatCard icon={<UserPlus className="w-5 h-5" />} label="Dependants On Cover" value={tree.subMembers.length} />
+        <StatCard icon={<Wallet className="w-5 h-5" />} label="Payments Recorded" value={tree.payments.length} />
         <StatCard
           icon={<Wallet className="w-5 h-5" />}
           label="Collected This Month (R)"
-          value={collectedThisMonth.toLocaleString('en-ZA')}
+          value={'R' + collectedThisMonth.toLocaleString('en-ZA')}
         />
         <StatCard icon={<CheckCircle2 className="w-5 h-5" />} label="Paid Up" value={paidUpCount} />
         <StatCard icon={<AlertTriangle className="w-5 h-5" />} label="Missed Payments" value={missed.length} />
